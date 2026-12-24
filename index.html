@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skin Lesion Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Skin Lesion Classifier</h1>
+    <p>Upload a dermoscopic image to see which of 7 lesion types the model predicts.</p>
+  </header>
+
+  <main>
+    <p class="warning"><strong>Educational project only. This is not a medical diagnosis.</strong>
+      The model misses many melanomas. See a doctor about any skin concern.</p>
+
+    <div class="uploads">
+      <form class="panel" method="post" enctype="multipart/form-data">
+        <h2>Single image</h2>
+        <p>Shows the prediction and a heatmap.</p>
+        <input type="file" name="images" accept="image/*" required>
+        <button>Predict</button>
+      </form>
+
+      <form class="panel" method="post" enctype="multipart/form-data">
+        <h2>Batch of images</h2>
+        <p>Select several images to get one report.</p>
+        <input type="file" name="images" accept="image/*" multiple required>
+        <button>Predict all</button>
+      </form>
+    </div>
+
+    <p id="loading" hidden>Analysing. This can take a little while.</p>
+
+    {% if skipped %}
+      <p class="warning">Could not read: {{ skipped|join(", ") }}. Try a JPG or PNG file.</p>
+    {% endif %}
+
+    {% if rows %}
+      <section class="panel">
+        <h2>Results</h2>
+        {% if images %}
+          <div class="images">
+            <figure><img src="{{ images[0] }}" alt="Processed image">
+              <figcaption>Processed image</figcaption></figure>
+            <figure><img src="{{ images[1] }}" alt="Grad-CAM heatmap">
+              <figcaption>Heatmap: red had more influence</figcaption></figure>
+          </div>
+        {% endif %}
+        <div class="scroll">
+          <table>
+            <tr><th>File</th><th>Prediction</th><th>Model score</th></tr>
+            {% for r in rows %}
+              <tr>
+                <td>{{ r.file }}</td>
+                <td>{{ r.prediction }}</td>
+                <td><meter min="0" max="100" value="{{ r.score_percent }}"></meter>
+                  {{ r.score_percent }}%</td>
+              </tr>
+            {% endfor %}
+          </table>
+        </div>
+        <p><a class="download" href="{{ url_for('download', name=report) }}">Download report (CSV)</a></p>
+      </section>
+    {% endif %}
+  </main>
+
+  <script>
+    document.querySelectorAll("form").forEach(function (form) {
+      form.addEventListener("submit", function () {
+        document.getElementById("loading").hidden = false;
+      });
+    });
+  </script>
+</body>
+</html>

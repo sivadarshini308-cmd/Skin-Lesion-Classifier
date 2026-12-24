@@ -1,0 +1,2 @@
+file,prediction,score_percent,akiec_percent,bcc_percent,bkl_percent,df_percent,mel_percent,nv_percent,vasc_percent,created,note
+ISIC_0024306.jpg,Melanocytic Nevus (NV),98.4,0.0,0.0,0.4,0.6,0.6,98.4,0.0,2026-12-24 17:08,Educational project only. Not a medical diagnosis.

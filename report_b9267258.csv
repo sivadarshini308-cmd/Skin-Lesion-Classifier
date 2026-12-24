@@ -1,0 +1,7 @@
+file,prediction,score_percent,akiec_percent,bcc_percent,bkl_percent,df_percent,mel_percent,nv_percent,vasc_percent,created,note
+ISIC_0024306.png,Melanocytic Nevus (NV),92.3,0.1,0.0,2.0,1.3,4.3,92.3,0.0,2026-12-24 17:34,Educational project only. Not a medical diagnosis.
+ISIC_0024307.png,Melanocytic Nevus (NV),99.5,0.0,0.0,0.0,0.4,0.1,99.5,0.0,2026-12-24 17:34,Educational project only. Not a medical diagnosis.
+ISIC_0024308.png,Melanocytic Nevus (NV),92.7,0.0,0.0,2.8,0.0,4.6,92.7,0.0,2026-12-24 17:34,Educational project only. Not a medical diagnosis.
+ISIC_0024309.png,Melanocytic Nevus (NV),82.6,0.2,1.9,6.3,3.3,5.0,82.6,0.6,2026-12-24 17:34,Educational project only. Not a medical diagnosis.
+ISIC_0024310.png,Melanoma (MEL),53.4,0.5,0.0,44.8,0.0,53.4,1.3,0.0,2026-12-24 17:34,Educational project only. Not a medical diagnosis.
+ISIC_0024311.png,Melanocytic Nevus (NV),99.4,0.0,0.0,0.1,0.0,0.5,99.4,0.0,2026-12-24 17:34,Educational project only. Not a medical diagnosis.
